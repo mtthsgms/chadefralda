@@ -19,6 +19,8 @@ Aplicação web de confirmação de presença (RSVP) com placar de fraldas em te
 | `MONGODB_URI` | String de conexão do Atlas (Atlas > Connect > Drivers). Troque `<password>` pela senha real, sem os sinais `< >` e sem aspas. |
 | `ADMIN_PASSWORD` | Senha da área dos pais. |
 | `MONGODB_DB` | Opcional. Nome do banco (padrão: `cha_de_fraldas`; coleção `confirmacoes`). |
+| `CAPACIDADE` | Opcional. Total de pessoas esperado, mostrado na área dos pais (padrão: 60). |
+| `PRAZO_CONFIRMACAO` | Opcional. Data limite no formato `AAAA-MM-DD`. Aparece "Confirme até dd/mm" e, depois da data, o formulário fecha. |
 
 Depois de criar ou alterar qualquer variável, clique em **Redeploy**: elas só valem em novos deploys.
 

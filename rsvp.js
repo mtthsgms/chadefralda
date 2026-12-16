@@ -4,6 +4,9 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 const BANCO = process.env.MONGODB_DB || 'cha_de_fraldas';
 const TAMANHOS = ['P', 'M', 'G'];
 const MAX_ACOMPANHANTES = 6;
+// Opcional: PRAZO_CONFIRMACAO=AAAA-MM-DD (vale até 23h59 de Brasília).
+const prazo = () => (/^\d{4}-\d{2}-\d{2}$/.test(process.env.PRAZO_CONFIRMACAO || '') ? process.env.PRAZO_CONFIRMACAO : null);
+const encerrado = () => !!prazo() && Date.now() > Date.parse(`${prazo()}T23:59:59-03:00`);
 
 const DICAS = {
   'sem-uri': 'Variável MONGODB_URI não encontrada. Crie em Vercel > Settings > Environment Variables e faça Redeploy.',
@@ -76,7 +79,7 @@ async function placar(res) {
     for (const l of await col.aggregate([{ $group: { _id: '$tamanho', n: { $sum: 1 } } }]).toArray()) {
       if (TAMANHOS.includes(l._id)) totais[l._id] = l.n;
     }
-    return res.json({ totais });
+    return res.json({ totais, prazo: prazo() });
   } catch (e) {
     return falha(res, e, 'Não foi possível carregar o placar agora.');
   }
@@ -86,7 +89,7 @@ async function lista(req, res) {
   if (!(await autorizado(req, res))) return;
   try {
     const docs = await (await colecao()).find().sort({ criadoEm: -1 }).toArray();
-    const resumo = { confirmacoes: docs.length, pessoas: 0, P: 0, M: 0, G: 0 };
+    const resumo = { confirmacoes: docs.length, pessoas: 0, P: 0, M: 0, G: 0, capacidade: Number(process.env.CAPACIDADE) || 60 };
     const convidados = docs.map((d) => {
       resumo.pessoas += 1 + (d.acompanhantes || 0);
       if (TAMANHOS.includes(d.tamanho)) resumo[d.tamanho]++;
@@ -103,6 +106,7 @@ async function confirmar(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
   if (b.contato_extra) return res.status(201).json({ ok: true }); // campo isca: só robôs preenchem
+  if (encerrado()) return res.status(403).json({ erro: 'O prazo de confirmação terminou. Fale com os papais.' });
 
   const nome = String(b.nome ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
   const acompanhantes = Number(b.acompanhantes);

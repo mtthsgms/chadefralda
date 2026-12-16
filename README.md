@@ -8,16 +8,10 @@ Aplicação web de confirmação de presença (RSVP) com placar de fraldas em te
 - **Local:** Quadra 401, Conjunto 19, Casa 05 — Recanto das Emas-DF
 - **Mapa:** https://maps.app.goo.gl/539rTL8sDZu8RPDD6
 
-## Estrutura do Projeto
-- `public/index.html` — Interface Savana (Isaque & Manuela) conectada à API.
-- `api/rsvp.js` — Função Serverless do Vercel (`GET`, `POST`, `DELETE`) conectada ao MongoDB.
-- `package.json` — Dependência do driver `mongodb`.
-- `vercel.json` — Configuração de rotas do Vercel.
+## Privacidade e Segurança
+- **Placar Público (`GET /api/rsvp`):** Retorna apenas os totais de pacotes P, M e G para todos os convidados.
+- **Lista Privada (`GET /api/rsvp?admin=1` e `DELETE /api/rsvp`):** Exige o cabeçalho `x-admin-password` validado contra a variável `ADMIN_PASSWORD` no servidor.
 
-## Como Publicar
-1. Suba esta pasta para um repositório no **GitHub**.
-2. Importe o repositório no **Vercel**.
-3. Nas configurações do projeto no Vercel (**Settings -> Environment Variables**), adicione:
-   - `MONGODB_URI`: sua string de conexão do MongoDB Atlas.
-   - `ADMIN_PASSWORD` *(opcional)*: senha para proteger a exclusão de convidados na Área dos Pais.
-4. Clique em **Deploy**.
+## Como Atualizar no GitHub
+1. Substitua os arquivos `api/rsvp.js` e `public/index.html` no seu repositório do **GitHub**.
+2. No **Vercel**, certifique-se de que a variável `ADMIN_PASSWORD` está preenchida em **Settings -> Environment Variables** (se alterá-la, clique em **Redeploy**).

@@ -19,6 +19,12 @@ async function connectToDatabase() {
   return db;
 }
 
+function isAdminAuthorized(req) {
+  const adminPass = process.env.ADMIN_PASSWORD;
+  if (!adminPass) return true;
+  return req.headers["x-admin-password"] === adminPass;
+}
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
@@ -43,7 +49,16 @@ export default async function handler(req, res) {
         totalPessoas += 1 + Number(item.acompanhantes || 0);
       }
 
-      return res.status(200).json({ items, placar, totalPessoas });
+      // Se ?admin=1 for solicitado, valida a senha antes de devolver a lista de nomes
+      if (req.query.admin === "1") {
+        if (!isAdminAuthorized(req)) {
+          return res.status(401).json({ error: "Senha de administrador incorreta." });
+        }
+        return res.status(200).json({ items, placar, totalPessoas });
+      }
+
+      // Para visitantes comuns, retorna apenas o placar público (lista de nomes privada)
+      return res.status(200).json({ placar });
     }
 
     if (req.method === "POST") {
@@ -60,12 +75,11 @@ export default async function handler(req, res) {
       };
 
       const result = await collection.insertOne(novoRegistro);
-      return res.status(201).json({ ...novoRegistro, _id: result.insertedId });
+      return res.status(201).json({ ok: true, id: result.insertedId });
     }
 
     if (req.method === "DELETE") {
-      const adminPass = process.env.ADMIN_PASSWORD;
-      if (adminPass && req.headers["x-admin-password"] !== adminPass) {
+      if (!isAdminAuthorized(req)) {
         return res.status(401).json({ error: "Senha de administrador incorreta." });
       }
 

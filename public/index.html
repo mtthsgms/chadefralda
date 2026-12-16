@@ -333,7 +333,7 @@
       color: var(--text-dark);
     }
 
-    input[type="text"], select {
+    input[type="text"], input[type="password"], select {
       width: 100%;
       padding: 13px 14px;
       border-radius: 14px;
@@ -346,7 +346,7 @@
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
       border-color: var(--savana-green);
     }
 
@@ -469,6 +469,31 @@
     .admin-panel { display: none; }
     .admin-panel.open { display: block; }
 
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .login-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-unlock {
+      background: var(--isaque-dark);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .stats-bar {
       display: flex;
       justify-content: space-between;
@@ -481,11 +506,28 @@
       gap: 10px;
     }
 
+    .admin-btns {
+      display: flex;
+      gap: 8px;
+    }
+
     .btn-csv {
       background: var(--savana-green);
       color: #fff;
       border: none;
       padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-lock {
+      background: #E8E0D5;
+      color: var(--text-dark);
+      border: none;
+      padding: 8px 12px;
       border-radius: 10px;
       font-family: 'Nunito', sans-serif;
       font-weight: 800;
@@ -722,45 +764,102 @@
       </form>
     </section>
 
-    <!-- Área dos Pais -->
+    <!-- Área dos Pais (Restrita por Senha) -->
     <div class="admin-toggle">
-      <button type="button" class="btn-link" id="toggle-admin">Área dos Pais (Lista de Confirmados)</button>
+      <button type="button" class="btn-link" id="toggle-admin">Área dos Pais 🔒</button>
     </div>
 
     <section class="card admin-panel" id="admin-panel">
-      <div class="section-title">
-        <span>Convidados Confirmados</span>
-      </div>
-
-      <div class="stats-bar">
-        <div>
-          <strong id="total-pessoas">0</strong> / 60 pessoas previstas
+      <!-- Tela de Login dos Pais -->
+      <div id="admin-login-view" class="login-box">
+        <div class="section-title" style="margin-bottom:4px;">
+          <span>Acesso Restrito aos Pais 🔒</span>
         </div>
-        <button type="button" class="btn-csv" id="btn-export-csv">Baixar Excel (CSV)</button>
+        <p style="font-size:0.88rem;color:var(--text-muted);">
+          Digite a senha configurada para visualizar a lista privada de convidados confirmados.
+        </p>
+        <form id="admin-login-form" class="login-row">
+          <input type="password" id="admin-pass-input" placeholder="Senha dos pais..." required />
+          <button type="submit" class="btn-unlock" id="btn-unlock">Entrar</button>
+        </form>
+        <div class="feedback-msg" id="admin-login-msg"></div>
       </div>
 
-      <input type="text" id="search-guest" placeholder="Buscar convidado pelo nome..." />
-      <ul class="guest-list" id="guest-list"></ul>
+      <!-- Conteúdo Desbloqueado -->
+      <div id="admin-content-view" style="display:none;">
+        <div class="section-title">
+          <span>Convidados Confirmados</span>
+        </div>
+
+        <div class="stats-bar">
+          <div>
+            <strong id="total-pessoas">0</strong> / 60 pessoas previstas
+          </div>
+          <div class="admin-btns">
+            <button type="button" class="btn-csv" id="btn-export-csv">Baixar Excel (CSV)</button>
+            <button type="button" class="btn-lock" id="btn-lock-admin" title="Bloquear lista">Sair 🔒</button>
+          </div>
+        </div>
+
+        <input type="text" id="search-guest" placeholder="Buscar convidado pelo nome..." />
+        <ul class="guest-list" id="guest-list"></ul>
+      </div>
     </section>
   </div>
 
   <script>
     let allGuests = [];
-    let adminPasswordCache = "";
+    let adminPasswordCache = sessionStorage.getItem("cha_admin_pass") || "";
 
-    async function loadData() {
+    // Carrega apenas o placar público para todos os visitantes
+    async function loadPublicScoreboard() {
       try {
         const res = await fetch("/api/rsvp");
-        if (!res.ok) throw new Error("Falha ao buscar dados");
+        if (!res.ok) throw new Error("Falha ao buscar placar");
         const data = await res.json();
-
-        allGuests = data.items || [];
         updateScoreboard(data.placar || { P: 0, M: 0, G: 0 });
-        document.getElementById("total-pessoas").textContent = data.totalPessoas || 0;
-        renderGuestList();
       } catch (err) {
         console.error(err);
       }
+    }
+
+    // Carrega a lista privada somente quando a senha dos pais está validada
+    async function loadAdminData(passwordToTest) {
+      const pass = passwordToTest !== undefined ? passwordToTest : adminPasswordCache;
+      const res = await fetch("/api/rsvp?admin=1", {
+        headers: { "x-admin-password": pass }
+      });
+
+      if (res.status === 401) {
+        adminPasswordCache = "";
+        sessionStorage.removeItem("cha_admin_pass");
+        showAdminLocked();
+        throw new Error("Senha incorreta! Tente novamente.");
+      }
+
+      if (!res.ok) {
+        throw new Error("Erro ao carregar a lista de convidados.");
+      }
+
+      const data = await res.json();
+      adminPasswordCache = pass;
+      sessionStorage.setItem("cha_admin_pass", pass);
+
+      allGuests = data.items || [];
+      updateScoreboard(data.placar || { P: 0, M: 0, G: 0 });
+      document.getElementById("total-pessoas").textContent = data.totalPessoas || 0;
+      showAdminUnlocked();
+      renderGuestList();
+    }
+
+    function showAdminLocked() {
+      document.getElementById("admin-login-view").style.display = "flex";
+      document.getElementById("admin-content-view").style.display = "none";
+    }
+
+    function showAdminUnlocked() {
+      document.getElementById("admin-login-view").style.display = "none";
+      document.getElementById("admin-content-view").style.display = "block";
     }
 
     function updateScoreboard(placar) {
@@ -818,6 +917,7 @@
       }[m]));
     }
 
+    // Envio da confirmação pelos convidados
     document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btn-submit");
@@ -847,7 +947,12 @@
         e.target.reset();
         msg.textContent = `Presença confirmada, ${nome}! Nos vemos dia 23/01/2027 às 16h00!`;
         msg.classList.add("success");
-        await loadData();
+
+        if (adminPasswordCache) {
+          await loadAdminData();
+        } else {
+          await loadPublicScoreboard();
+        }
       } catch (err) {
         msg.textContent = err.message;
         msg.classList.add("error");
@@ -857,14 +962,31 @@
       }
     });
 
+    // Login da Área dos Pais
+    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-unlock");
+      const msg = document.getElementById("admin-login-msg");
+      const passInput = document.getElementById("admin-pass-input");
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      msg.className = "feedback-msg";
+
+      try {
+        await loadAdminData(passInput.value);
+        passInput.value = "";
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.classList.add("error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+      }
+    });
+
     async function deleteGuest(id) {
       if (!confirm("Remover esta confirmação da lista?")) return;
-
-      if (!adminPasswordCache) {
-        const pass = prompt("Digite a senha de administrador (deixe em branco se não configurou):");
-        if (pass === null) return;
-        adminPasswordCache = pass;
-      }
 
       try {
         const res = await fetch("/api/rsvp?id=" + encodeURIComponent(id), {
@@ -874,19 +996,36 @@
 
         if (res.status === 401) {
           adminPasswordCache = "";
-          alert("Senha incorreta!");
+          sessionStorage.removeItem("cha_admin_pass");
+          showAdminLocked();
+          alert("Sessão expirada ou senha incorreta.");
           return;
         }
 
         if (!res.ok) throw new Error("Erro ao remover registro.");
-        await loadData();
+        await loadAdminData();
       } catch (err) {
         alert(err.message);
       }
     }
 
-    document.getElementById("toggle-admin").addEventListener("click", () => {
-      document.getElementById("admin-panel").classList.toggle("open");
+    document.getElementById("toggle-admin").addEventListener("click", async () => {
+      const panel = document.getElementById("admin-panel");
+      panel.classList.toggle("open");
+
+      if (panel.classList.contains("open") && adminPasswordCache) {
+        try {
+          await loadAdminData();
+        } catch (_) {}
+      }
+    });
+
+    document.getElementById("btn-lock-admin").addEventListener("click", () => {
+      adminPasswordCache = "";
+      allGuests = [];
+      sessionStorage.removeItem("cha_admin_pass");
+      showAdminLocked();
+      document.getElementById("admin-panel").classList.remove("open");
     });
 
     document.getElementById("search-guest").addEventListener("input", renderGuestList);
@@ -911,8 +1050,14 @@
       URL.revokeObjectURL(url);
     });
 
-    loadData();
-    setInterval(loadData, 20000);
+    loadPublicScoreboard();
+    setInterval(() => {
+      if (adminPasswordCache && document.getElementById("admin-panel").classList.contains("open")) {
+        loadAdminData().catch(() => {});
+      } else {
+        loadPublicScoreboard();
+      }
+    }, 20000);
   </script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{
+  "name": "cha-de-fraldas-isaque-manuela",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}

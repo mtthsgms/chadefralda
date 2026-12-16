@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá de Fraldas — Isaque &amp; Manuela</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sand: #FBF7F0;
+      --card-bg: #FFFFFF;
+      --text-dark: #3E362E;
+      --text-muted: #7A6E63;
+      --isaque-blue: #6BAED6;
+      --isaque-light: #E8F4FA;
+      --isaque-dark: #3B7EA1;
+      --manuela-pink: #E88D9E;
+      --manuela-light: #FDF0F3;
+      --manuela-dark: #B8586B;
+      --savana-green: #7A9A65;
+      --savana-green-light: #EEF3EA;
+      --savana-gold: #D99B52;
+      --savana-gold-light: #FDF4E7;
+      --border-soft: #EADFD0;
+      --shadow-soft: 0 10px 28px rgba(62, 54, 46, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-sand);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(107, 174, 214, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(232, 141, 158, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 50% 85%, rgba(122, 154, 101, 0.10) 0%, transparent 45%);
+      color: var(--text-dark);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header Savana */
+    .hero {
+      text-align: center;
+      padding-top: 28px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F9F2E7 100%);
+    }
+
+    .badge-savana {
+      display: inline-block;
+      background: var(--savana-green-light);
+      color: var(--savana-green);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .names {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 6px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .name-isaque { color: var(--isaque-dark); }
+    .name-amp { color: var(--savana-gold); font-size: 1.4rem; }
+    .name-manuela { color: var(--manuela-dark); }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 460px;
+      margin: 0 auto 18px;
+    }
+
+    .animals-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 18px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .animal-svg {
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+      transition: transform 0.25s ease;
+    }
+    .animal-svg:hover { transform: translateY(-4px); }
+
+    /* Informações do Evento */
+    .event-details {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(62, 54, 46, 0.04);
+    }
+
+    .event-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .event-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .icon-date { background: var(--isaque-light); color: var(--isaque-dark); }
+    .icon-loc { background: var(--manuela-light); color: var(--manuela-dark); }
+
+    .event-text strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .event-text span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--savana-green-light);
+      color: var(--savana-green);
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      border: 1px solid #C8D9BC;
+      transition: all 0.2s ease;
+    }
+
+    .btn-map:hover {
+      background: var(--savana-green);
+      color: #FFFFFF;
+    }
+
+    /* Placar */
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .live-pill {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--savana-green-light);
+      color: var(--savana-green);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--savana-green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    .tip-box {
+      background: var(--savana-gold-light);
+      border-left: 4px solid var(--savana-gold);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #6B4E24;
+      margin-bottom: 18px;
+    }
+
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-item {
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 2px solid var(--border-soft);
+      background: #FFFDF9;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .score-item.p-card { border-color: #CFE6F3; background: var(--isaque-light); }
+    .score-item.m-card { border-color: #E2ECD9; background: var(--savana-green-light); }
+    .score-item.g-card { border-color: #F6D5DC; background: var(--manuela-light); }
+
+    .need-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--savana-gold);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(217, 155, 82, 0.35);
+    }
+
+    .size-letter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .p-card .size-letter { color: var(--isaque-dark); }
+    .m-card .size-letter { color: var(--savana-green); }
+    .g-card .size-letter { color: var(--manuela-dark); }
+
+    .size-count {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--text-dark);
+    }
+
+    .size-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: rgba(62, 54, 46, 0.1);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .p-card .progress-bar-fill { background: var(--isaque-blue); }
+    .m-card .progress-bar-fill { background: var(--savana-green); }
+    .g-card .progress-bar-fill { background: var(--manuela-pink); }
+
+    /* Formulário */
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.8px solid var(--border-soft);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background: #FFFDF9;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--savana-green);
+    }
+
+    .diaper-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .diaper-option input { display: none; }
+
+    .diaper-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 8px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: #FFFDF9;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .diaper-btn strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text-dark);
+    }
+
+    .diaper-btn span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .diaper-option input:checked + .diaper-btn.opt-p {
+      border-color: var(--isaque-blue);
+      background: var(--isaque-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(107, 174, 214, 0.25);
+    }
+    .diaper-option input:checked + .diaper-btn.opt-p strong { color: var(--isaque-dark); }
+
+    .diaper-option input:checked + .diaper-btn.opt-m {
+      border-color: var(--savana-green);
+      background: var(--savana-green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(122, 154, 101, 0.25);
+    }
+    .diaper-option input:checked + .diaper-btn.opt-m strong { color: var(--savana-green); }
+
+    .diaper-option input:checked + .diaper-btn.opt-g {
+      border-color: var(--manuela-pink);
+      background: var(--manuela-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(232, 141, 158, 0.25);
+    }
+    .diaper-option input:checked + .diaper-btn.opt-g strong { color: var(--manuela-dark); }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--isaque-blue) 0%, var(--savana-green) 50%, var(--manuela-pink) 100%);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(122, 154, 101, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .btn-submit:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .feedback-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      display: none;
+    }
+    .feedback-msg.success {
+      display: block;
+      background: var(--savana-green-light);
+      color: var(--savana-green);
+      border: 1px solid #C8D9BC;
+    }
+    .feedback-msg.error {
+      display: block;
+      background: var(--manuela-light);
+      color: var(--manuela-dark);
+      border: 1px solid #F2C2CC;
+    }
+
+    /* Área dos Pais */
+    .admin-toggle {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .admin-panel { display: none; }
+    .admin-panel.open { display: block; }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-sand);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-csv {
+      background: var(--savana-green);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .guest-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 340px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .guest-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #FFFDF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      gap: 10px;
+    }
+
+    .guest-info strong { display: block; font-size: 0.95rem; }
+    .guest-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .guest-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-size {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .tag-P { background: var(--isaque-light); color: var(--isaque-dark); }
+    .tag-M { background: var(--savana-green-light); color: var(--savana-green); }
+    .tag-G { background: var(--manuela-light); color: var(--manuela-dark); }
+
+    .btn-del {
+      background: #FEECEC;
+      color: #C94A4A;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="card hero">
+      <span class="badge-savana">Aventura na Savana • Gêmeos</span>
+      <h1>Chá de Fraldas</h1>
+      <div class="names">
+        <span class="name-isaque">Isaque</span>
+        <span class="name-amp">&amp;</span>
+        <span class="name-manuela">Manuela</span>
+      </div>
+      <p class="subtitle">
+        Nossa dupla está chegando! Confirme sua presença abaixo para celebrarmos juntos esse momento especial.
+      </p>
+
+      <!-- Ilustrações Savana -->
+      <div class="animals-row" aria-hidden="true">
+        <!-- Leãozinho Azul (Isaque) -->
+        <svg class="animal-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="54" r="34" fill="#6BAED6"/>
+          <circle cx="28" cy="34" r="10" fill="#E8C396"/>
+          <circle cx="72" cy="34" r="10" fill="#E8C396"/>
+          <circle cx="50" cy="55" r="24" fill="#F6D7B0"/>
+          <circle cx="42" cy="51" r="3" fill="#3E362E"/>
+          <circle cx="58" cy="51" r="3" fill="#3E362E"/>
+          <polygon points="46,59 54,59 50,64" fill="#3B7EA1"/>
+          <path d="M44 66 Q50 71 56 66" stroke="#3E362E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Girafinha Savana -->
+        <svg class="animal-svg" viewBox="0 0 100 100">
+          <rect x="38" y="14" width="5" height="14" rx="2.5" fill="#D99B52"/>
+          <rect x="57" y="14" width="5" height="14" rx="2.5" fill="#D99B52"/>
+          <circle cx="40.5" cy="14" r="4.5" fill="#8C5E2A"/>
+          <circle cx="59.5" cy="14" r="4.5" fill="#8C5E2A"/>
+          <ellipse cx="50" cy="54" rx="23" ry="27" fill="#F5CE7A"/>
+          <ellipse cx="50" cy="64" rx="16" ry="13" fill="#FBE6B5"/>
+          <circle cx="42" cy="48" r="3" fill="#3E362E"/>
+          <circle cx="58" cy="48" r="3" fill="#3E362E"/>
+          <circle cx="45" cy="62" r="2" fill="#8C5E2A"/>
+          <circle cx="55" cy="62" r="2" fill="#8C5E2A"/>
+          <circle cx="34" cy="44" r="4" fill="#D99B52" opacity="0.6"/>
+          <circle cx="66" cy="44" r="4" fill="#D99B52" opacity="0.6"/>
+        </svg>
+
+        <!-- Elefantinha Rosa (Manuela) -->
+        <svg class="animal-svg" viewBox="0 0 100 100">
+          <ellipse cx="24" cy="52" rx="15" ry="20" fill="#F2B5C1"/>
+          <ellipse cx="76" cy="52" rx="15" ry="20" fill="#F2B5C1"/>
+          <circle cx="50" cy="54" r="24" fill="#DCD6D0"/>
+          <circle cx="41" cy="49" r="3" fill="#3E362E"/>
+          <circle cx="59" cy="49" r="3" fill="#3E362E"/>
+          <path d="M46 56 Q50 76 58 72" stroke="#BDB5AE" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M56 31 Q62 24 66 31 Q62 35 56 31 Z" fill="#E88D9E"/>
+          <path d="M56 31 Q50 24 46 31 Q50 35 56 31 Z" fill="#E88D9E"/>
+        </svg>
+      </div>
+
+      <!-- Data, Horário e Localização -->
+      <div class="event-details">
+        <div class="event-row">
+          <div class="event-icon icon-date" aria-hidden="true">📅</div>
+          <div class="event-text">
+            <strong>23 de Janeiro de 2027 (Sábado)</strong>
+            <span>Horário: a partir das 16h00</span>
+          </div>
+        </div>
+
+        <div class="event-row">
+          <div class="event-icon icon-loc" aria-hidden="true">📍</div>
+          <div class="event-text">
+            <strong>Quadra 401, Conjunto 19, Casa 05</strong>
+            <span>Recanto das Emas — DF</span>
+            <a href="https://maps.app.goo.gl/539rTL8sDZu8RPDD6" target="_blank" rel="noopener noreferrer" class="btn-map">
+              Abrir localização no Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Placar de Fraldas -->
+    <section class="card" aria-labelledby="placar-titulo">
+      <div class="section-title">
+        <span id="placar-titulo">Placar de Fraldas</span>
+        <span class="live-pill"><span class="live-dot"></span> Ao vivo</span>
+      </div>
+
+      <div class="tip-box">
+        <strong>Dica dos papais:</strong> Para facilitar o enxoval dos gêmeos, é desejável que o número de fraldas fique <strong>equilibrado entre os tamanhos P, M e G</strong>. Veja como está nosso placar antes de escolher!
+      </div>
+
+      <div class="scoreboard-grid">
+        <div class="score-item p-card" id="card-P">
+          <span class="need-badge" id="badge-P" style="display:none;">Precisando!</span>
+          <div class="size-letter">P</div>
+          <div class="size-count" id="count-P">0</div>
+          <div class="size-label" id="pct-P">0% do total</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-P" style="width:0%"></div></div>
+        </div>
+
+        <div class="score-item m-card" id="card-M">
+          <span class="need-badge" id="badge-M" style="display:none;">Precisando!</span>
+          <div class="size-letter">M</div>
+          <div class="size-count" id="count-M">0</div>
+          <div class="size-label" id="pct-M">0% do total</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-M" style="width:0%"></div></div>
+        </div>
+
+        <div class="score-item g-card" id="card-G">
+          <span class="need-badge" id="badge-G" style="display:none;">Precisando!</span>
+          <div class="size-letter">G</div>
+          <div class="size-count" id="count-G">0</div>
+          <div class="size-label" id="pct-G">0% do total</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-G" style="width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário RSVP -->
+    <section class="card" aria-labelledby="form-titulo">
+      <div class="section-title">
+        <span id="form-titulo">Confirmar Presença</span>
+      </div>
+
+      <form id="rsvp-form">
+        <div class="form-group">
+          <label for="nome">Seu nome completo *</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required />
+        </div>
+
+        <div class="form-group">
+          <label for="acompanhantes">Acompanhantes além de você</label>
+          <select id="acompanhantes" name="acompanhantes">
+            <option value="0">Vou sozinho(a)</option>
+            <option value="1">+ 1 acompanhante</option>
+            <option value="2">+ 2 acompanhantes</option>
+            <option value="3">+ 3 acompanhantes</option>
+            <option value="4">+ 4 acompanhantes</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Qual tamanho de fralda você pretende levar? *</label>
+          <div class="diaper-selector">
+            <label class="diaper-option">
+              <input type="radio" name="tamanho" value="P" required />
+              <div class="diaper-btn opt-p">
+                <strong>P</strong>
+                <span>Pequena</span>
+              </div>
+            </label>
+
+            <label class="diaper-option">
+              <input type="radio" name="tamanho" value="M" />
+              <div class="diaper-btn opt-m">
+                <strong>M</strong>
+                <span>Média</span>
+              </div>
+            </label>
+
+            <label class="diaper-option">
+              <input type="radio" name="tamanho" value="G" />
+              <div class="diaper-btn opt-g">
+                <strong>G</strong>
+                <span>Grande</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">Confirmar minha presença</button>
+        <div class="feedback-msg" id="feedback-msg"></div>
+      </form>
+    </section>
+
+    <!-- Área dos Pais -->
+    <div class="admin-toggle">
+      <button type="button" class="btn-link" id="toggle-admin">Área dos Pais (Lista de Confirmados)</button>
+    </div>
+
+    <section class="card admin-panel" id="admin-panel">
+      <div class="section-title">
+        <span>Convidados Confirmados</span>
+      </div>
+
+      <div class="stats-bar">
+        <div>
+          <strong id="total-pessoas">0</strong> / 60 pessoas previstas
+        </div>
+        <button type="button" class="btn-csv" id="btn-export-csv">Baixar Excel (CSV)</button>
+      </div>
+
+      <input type="text" id="search-guest" placeholder="Buscar convidado pelo nome..." />
+      <ul class="guest-list" id="guest-list"></ul>
+    </section>
+  </div>
+
+  <script>
+    let allGuests = [];
+    let adminPasswordCache = "";
+
+    async function loadData() {
+      try {
+        const res = await fetch("/api/rsvp");
+        if (!res.ok) throw new Error("Falha ao buscar dados");
+        const data = await res.json();
+
+        allGuests = data.items || [];
+        updateScoreboard(data.placar || { P: 0, M: 0, G: 0 });
+        document.getElementById("total-pessoas").textContent = data.totalPessoas || 0;
+        renderGuestList();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function updateScoreboard(placar) {
+      const total = (placar.P || 0) + (placar.M || 0) + (placar.G || 0);
+      const sizes = ["P", "M", "G"];
+      const minVal = Math.min(placar.P || 0, placar.M || 0, placar.G || 0);
+
+      sizes.forEach(sz => {
+        const count = placar[sz] || 0;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        document.getElementById("count-" + sz).textContent = count + (count === 1 ? " pacote" : " pacotes");
+        document.getElementById("pct-" + sz).textContent = pct + "% do total";
+        document.getElementById("bar-" + sz).style.width = pct + "%";
+
+        const badge = document.getElementById("badge-" + sz);
+        badge.style.display = (total > 0 && count === minVal) ? "inline-block" : "none";
+      });
+    }
+
+    function renderGuestList() {
+      const list = document.getElementById("guest-list");
+      const query = document.getElementById("search-guest").value.trim().toLowerCase();
+      list.innerHTML = "";
+
+      const filtered = allGuests.filter(g => g.nome.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<li style="text-align:center;color:#7A6E63;padding:14px;">Nenhuma confirmação encontrada.</li>';
+        return;
+      }
+
+      filtered.forEach(g => {
+        const li = document.createElement("li");
+        li.className = "guest-item";
+        const acompText = g.acompanhantes > 0 ? `+ ${g.acompanhantes} acompanhante(s)` : "Sem acompanhantes";
+
+        li.innerHTML = `
+          <div class="guest-info">
+            <strong>${escapeHtml(g.nome)}</strong>
+            <span>${acompText}</span>
+          </div>
+          <div class="guest-actions">
+            <span class="tag-size tag-${g.tamanho}">Fralda ${g.tamanho}</span>
+            <button type="button" class="btn-del" title="Remover" onclick="deleteGuest('${g._id}')">×</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-submit");
+      const msg = document.getElementById("feedback-msg");
+      const nome = document.getElementById("nome").value.trim();
+      const acompanhantes = Number(document.getElementById("acompanhantes").value);
+      const tamanhoEl = document.querySelector('input[name="tamanho"]:checked');
+
+      if (!nome || !tamanhoEl) return;
+
+      btn.disabled = true;
+      btn.textContent = "Confirmando...";
+      msg.className = "feedback-msg";
+
+      try {
+        const res = await fetch("/api/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nome, acompanhantes, tamanho: tamanhoEl.value })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.error || "Erro ao salvar confirmação.");
+        }
+
+        e.target.reset();
+        msg.textContent = `Presença confirmada, ${nome}! Nos vemos dia 23/01/2027 às 16h00!`;
+        msg.classList.add("success");
+        await loadData();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.classList.add("error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmar minha presença";
+      }
+    });
+
+    async function deleteGuest(id) {
+      if (!confirm("Remover esta confirmação da lista?")) return;
+
+      if (!adminPasswordCache) {
+        const pass = prompt("Digite a senha de administrador (deixe em branco se não configurou):");
+        if (pass === null) return;
+        adminPasswordCache = pass;
+      }
+
+      try {
+        const res = await fetch("/api/rsvp?id=" + encodeURIComponent(id), {
+          method: "DELETE",
+          headers: { "x-admin-password": adminPasswordCache }
+        });
+
+        if (res.status === 401) {
+          adminPasswordCache = "";
+          alert("Senha incorreta!");
+          return;
+        }
+
+        if (!res.ok) throw new Error("Erro ao remover registro.");
+        await loadData();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    document.getElementById("toggle-admin").addEventListener("click", () => {
+      document.getElementById("admin-panel").classList.toggle("open");
+    });
+
+    document.getElementById("search-guest").addEventListener("input", renderGuestList);
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const header = ["Nome", "Acompanhantes", "Total Pessoas", "Tamanho Fralda", "Data Confirmacao"];
+      const rows = allGuests.map(g => [
+        `"${g.nome.replace(/"/g, '""')}"`,
+        g.acompanhantes || 0,
+        1 + (g.acompanhantes || 0),
+        g.tamanho,
+        g.createdAt || ""
+      ]);
+
+      const csv = "\uFEFF" + [header.join(";"), ...rows.map(r => r.join(";"))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "confirmados-cha-isaque-manuela.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    loadData();
+    setInterval(loadData, 20000);
+  </script>
+</body>
+</html>

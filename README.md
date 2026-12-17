@@ -32,3 +32,6 @@ Abra `https://SEU-SITE.vercel.app/api/rsvp?health=1`. A resposta mostra se as va
 
 ## Como atualizar no GitHub
 Substitua `api/rsvp.js`, `public/index.html` e este `README.md`. `package.json` e `vercel.json` continuam iguais.
+
+## Onde ajustar o visual
+No começo do `<style>` de `public/index.html`, o bloco `:root` guarda as cores (`--text-dark`, `--isaque-blue`, `--manuela-pink`, `--savana-gold`...) e as fontes (`--font-title` e `--font-body`). As fontes são carregadas pelo `<link>` do Google Fonts logo acima. A decoração (bandeirinhas, folhas e grama) fica no bloco "Decoração leve", mais abaixo no CSS.

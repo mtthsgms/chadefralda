@@ -718,6 +718,7 @@
       const tamanho = String(data.tamanho || "");
       if (nome.length < 3 || nome.length > 80) return { error: "Digite seu nome (3 a 80 letras)." };
       if (/[<>]/.test(nome)) return { error: "O nome não pode ter os caracteres < ou >." };
+      if (!nome.includes(" ")) return { error: "Coloque seu nome e sobrenome, por exemplo: Maria Silva." };
       if (!Number.isInteger(acompanhantes) || acompanhantes < 0 || acompanhantes > 4) return { error: "Número de acompanhantes inválido." };
       if (!SIZES.includes(tamanho)) return { error: "Escolha o tamanho da fralda (P, M ou G)." };
       const pacotes = Number(data.pacotes);
